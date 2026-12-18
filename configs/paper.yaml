@@ -1,0 +1,50 @@
+# Preset based on Tables 2 and 6 and Appendix A of the supplied IEEE Access manuscript.
+model: yolo12m.pt
+data: data/gpr.yaml
+train:
+  imgsz: 512
+  epochs: 100
+  batch: 8
+  nbs: 8
+  workers: 0
+  amp: false
+  seed: 42
+  deterministic: true
+  optimizer: SGD
+  lr0: 0.01
+  cos_lr: false
+  weight_decay: 0.0005
+  momentum: 0.937
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  mosaic: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  multi_scale: false
+  lambda_material: 0.0
+  plots: false
+  project: outputs/training
+  name: depm_yolo
+triplet:
+  feature_scales: [P3, P4, P5]
+  sampling: same_image
+  scale_weights: [0.60, 0.30, 0.10]
+  margin: 0.20
+  weight: 0.10
+  warmup_epochs: 5
+  roi_size: 3
+  aligned: true
+  max_background_attempts: 81
+  per_level_cap_ratios: [0.18, 0.12, 0.08]
+  max_aux_grad_ratio: 0.20
+  projection_epsilon: 1.0e-12
+dcn:
+  enabled: true
+  modulated: true
+  groups: 1
+  deformable_groups: 1
+  residual_scale: 0.10

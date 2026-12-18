@@ -27,11 +27,11 @@ def main():
     if args.web or (sys.platform.startswith('linux') and not os.environ.get('DISPLAY')):
         if not args.web:
             print('디스플레이가 없어 브라우저 GUI로 실행합니다.', flush=True)
-        from movements_runtime.web_demo import main as web_main
+        from depm_yolo.web_demo import main as web_main
         return web_main(args)
     try:
         import tkinter as tk
-        from movements_runtime.demo_gui import DemoApp
+        from depm_yolo.demo_gui import DemoApp
     except ImportError as error:
         print('GUI 모듈을 불러올 수 없습니다: '+str(error), file=sys.stderr)
         print('Ubuntu/Jetson: sudo apt-get install python3-tk fonts-nanum', file=sys.stderr)

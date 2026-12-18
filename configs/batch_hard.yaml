@@ -1,0 +1,49 @@
+model: yolo12m.pt
+data: data/gpr.yaml
+train:
+  imgsz: 512
+  epochs: 100
+  batch: 8
+  nbs: 8
+  workers: 0
+  device: 0
+  amp: false
+  seed: 42
+  deterministic: true
+  project: outputs/training
+  name: p345_l015_w060_030_010
+  # Explicit detector gains; initialization already has a dominant class term.
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  mosaic: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  multi_scale: false
+  lambda_material: 0.0
+  plots: false
+triplet:
+  feature_scales: [P3, P4, P5]
+  # Same-class GT across the current batch; hardest other-class GT/background negative.
+  sampling: batch_hard
+  # Normalized to [0.60, 0.30, 0.10], prioritizing the fine detection scale.
+  scale_weights: [6.0, 3.0, 1.0]
+  margin: 0.2
+  # Gradient-calibrated starting value; accuracy optimization still needs training.
+  weight: 0.15
+  warmup_epochs: 5
+  roi_size: 3
+  aligned: true
+  max_background_attempts: 81
+  # After projection, cap against local detection RMS or 10% of global detection RMS.
+  # A joint cap also keeps total auxiliary norm <= ratio * total detection norm.
+  # null disables the norm cap; zero suppresses the auxiliary gradient.
+  max_aux_grad_ratio: 1.0
+  gradient_reference_floor: 0.10
+dcn:
+  enabled: true
+  modulated: true
+  groups: 1
+  deformable_groups: 1
+  residual_scale: 0.1

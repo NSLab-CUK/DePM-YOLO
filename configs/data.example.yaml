@@ -1,0 +1,10 @@
+# Replace with the absolute root of your local dataset.
+path: /absolute/path/to/gpr-dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: Gas
+  1: Stormwater drainage
+  2: Wastewater
+  3: Water supply
