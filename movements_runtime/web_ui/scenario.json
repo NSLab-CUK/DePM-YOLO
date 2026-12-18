@@ -1,0 +1,60 @@
+{
+  "predictions": "outputs/inspection_20261015_182357_488286/predictions.jsonl",
+  "scenes": [
+    {
+      "title": "원본 스캔 열기",
+      "caption": "원본 B-scan의 파일명과 단면 번호를 확인합니다.",
+      "sample_id": "train:000786",
+      "seconds": 10,
+      "spotlight": "intro",
+      "show_boxes": false
+    },
+    {
+      "title": "분석 결과 확인",
+      "caption": "DePM-YOLO로 분석한 원본 795장과 검출 2,943개를 확인합니다.",
+      "sample_id": "train:000774",
+      "seconds": 13,
+      "spotlight": "batch"
+    },
+    {
+      "title": "원본과 검출 결과 비교",
+      "caption": "BSCAN_4 원본에서 네 종류의 관로 후보 위치를 확인합니다.",
+      "sample_id": "train:000786",
+      "seconds": 15,
+      "spotlight": "detection"
+    },
+    {
+      "title": "오수 후보 확대",
+      "caption": "오수 후보를 선택해 원본의 반사 패턴과 검출 위치를 자세히 봅니다.",
+      "sample_id": "train:000786",
+      "seconds": 14,
+      "spotlight": "detail",
+      "class_id": 2
+    },
+    {
+      "title": "같은 스캔의 다른 단면 비교",
+      "caption": "같은 QuickScan ID의 BSCAN_4와 BSCAN_2를 비교합니다.",
+      "sample_id": "train:000774",
+      "seconds": 13,
+      "spotlight": "section"
+    },
+    {
+      "title": "상수 후보 다시 확인",
+      "caption": "점수가 0.314인 상수 후보를 열고 추가로 확인할 내용을 메모합니다.",
+      "sample_id": "train:002358",
+      "seconds": 13,
+      "spotlight": "review",
+      "class_id": 3,
+      "handoff": "다시 스캔했을 때 같은 반사 패턴이 보이는지 확인하고 관망도와 비교합니다."
+    },
+    {
+      "title": "검토 결과 저장",
+      "caption": "검출 CSV, 예측 JSON, 입력 목록을 저장합니다.",
+      "sample_id": "train:002358",
+      "seconds": 12,
+      "spotlight": "export",
+      "class_id": 3,
+      "handoff": "다시 스캔했을 때 같은 반사 패턴이 보이는지 확인하고 관망도와 비교합니다."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MOVEMENTS · 관로 검사</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="identity"><strong class="brand">MOVEMENTS</strong><span class="product">GPR 관로 검사</span></div>
+    <span id="mode" class="badge">연결 중</span>
+    <span id="model" class="chip">DePM-YOLO</span>
+    <span id="device">장치 준비 전</span>
+    <button id="settingsToggle" class="operator" aria-expanded="true" aria-controls="settings">작업 설정</button>
+    <button id="full">전체 화면</button>
+    <a class="operator demo-launch" href="/demo/">촬영 모드</a>
+    <a class="director" href="/">작업 화면</a>
+  </header>
+
+  <section class="settings operator" id="settings" aria-label="작업 설정">
+    <div class="source">
+      <input id="path" aria-label="서버 입력 경로" placeholder="원본 이미지 폴더, 입력 목록 또는 predictions.jsonl의 경로">
+      <button data-source="folder">이미지 폴더</button><button data-source="input_list">입력 목록</button>
+      <button data-source="replay">저장 결과 열기</button><button data-source="manifest">기본 데이터</button>
+    </div>
+    <div class="options">
+      <span id="scope">입력 확인 중</span>
+      <label>처리 순서 <select id="order"><option value="input">입력 순서</option><option value="random">무작위</option></select></label>
+      <label>장치 <input id="gpu" value="0" size="4"></label>
+      <label>검출 문턱 <input id="conf" type="number" value="0.25" min="0" max="1" step="0.01"></label>
+      <label>NMS IoU <input id="nms" type="number" value="0.5" min="0" max="1" step="0.05"></label>
+      <label>입력 크기 <input id="imgsz" type="number" value="512" min="32" step="32"></label>
+      <a href="/api/inputs?all=1" download="input_list.json">입력 목록 저장</a>
+    </div>
+  </section>
+
+  <section class="summary" aria-label="작업 현황">
+    <div><span>입력 이미지</span><strong id="inputCount">—</strong></div>
+    <div><span id="processedLabel">분석 완료</span><strong id="processedCount">—</strong></div>
+    <div><span>누적 검출</span><strong id="detectionCount">—</strong></div>
+    <div class="operator"><span>검토 완료 / 재확인</span><strong id="reviewSummary">0 / 0</strong></div>
+  </section>
+
+  <div class="chapter operator">
+    <h1 id="title">분석 대기</h1>
+    <span id="status" role="status"></span>
+    <span id="followStatus"></span>
+    <span id="elapsed" aria-label="작업 경과">—</span>
+  </div>
+  <section class="scene director" aria-label="촬영 장면">
+    <div class="scene-text">
+      <h1 id="sceneTitle">촬영 시나리오</h1>
+      <p id="sceneCaption" aria-live="polite">저장 결과를 불러오는 중입니다.</p>
+    </div>
+    <div class="director-tools" aria-label="장면 재생 도구">
+      <span id="sceneProgress">—</span>
+      <button id="scenePrevious" aria-label="이전 장면">이전</button>
+      <button id="scenePlay" class="primary">자동 재생</button>
+      <button id="sceneNext" aria-label="다음 장면">다음</button>
+      <button id="capture" aria-pressed="false" title="촬영 도구 표시 전환 (C)">촬영 화면</button>
+    </div>
+  </section>
+
+  <section id="scanTrace" class="scan-trace" aria-label="스캔 ID와 단면" hidden>
+    <span class="trace-item"><span>스캔 ID</span><strong id="scanFamily"></strong></span>
+    <span class="trace-item"><span>현재 단면</span><strong id="scanCurrent"></strong></span>
+    <label class="operator" id="scanPickerWrap">다른 단면 <select id="scanPicker" aria-label="같은 스캔의 다른 단면"></select></label>
+    <div class="director scan-sections" id="scanSections" aria-label="같은 스캔의 단면"></div>
+  </section>
+
+  <section class="views">
+    <article class="panel source-view">
+      <h2>원본 B-scan</h2>
+      <canvas id="original" aria-label="원본 이미지"></canvas>
+    </article>
+    <article class="panel result-view">
+      <h2>검출 결과</h2>
+      <canvas id="result" aria-label="검출 결과, 박스를 클릭하면 선택 확대"></canvas>
+    </article>
+    <aside class="panel details-view">
+      <section id="intakeCard" class="director intake-card" aria-label="원본 파일 정보">
+        <h2>원본 파일 정보</h2>
+        <dl>
+          <div><dt>파일명</dt><dd id="intakeFilename"></dd></div>
+          <div><dt>이미지 ID</dt><dd id="intakeSample"></dd></div>
+          <div><dt>원본 크기</dt><dd id="intakeDimensions"></dd></div>
+        </dl>
+      </section>
+      <h2 id="roiTitle">선택 영역 확대</h2>
+      <canvas id="roi" aria-label="선택 영역 확대"></canvas>
+      <nav id="classes" aria-label="클래스 필터">
+        <button data-class="all" class="active" aria-pressed="true">전체</button>
+        <button data-class="0" aria-pressed="false">가스</button><button data-class="1" aria-pressed="false">우수</button>
+        <button data-class="2" aria-pressed="false">오수</button><button data-class="3" aria-pressed="false">상수</button>
+      </nav>
+      <p id="counts">분석 대기</p>
+      <p id="roiPixels" class="roi-pixels" hidden></p>
+      <div class="tablewrap">
+        <table><thead><tr><th scope="col">검출 클래스</th><th scope="col">Confidence</th></tr></thead><tbody id="detections"></tbody></table>
+      </div>
+      <div class="review-card operator">
+        <div><span id="reviewLabel" class="review-status" data-status="pending">미검토</span><span id="reviewMeta"></span></div>
+        <button id="editReview" disabled>검토 기록</button>
+      </div>
+      <section id="demoHandoff" class="director handoff-card" aria-labelledby="handoffTitle" hidden>
+        <div class="handoff-head">
+          <h2 id="handoffTitle">검토 메모</h2>
+          <span class="review-status" data-status="recheck">메모 예시</span>
+        </div>
+        <p id="handoffCandidate"></p>
+        <p id="handoffRequest"></p>
+      </section>
+      <div id="demoEvidence" class="director demo-evidence" hidden>
+        <a id="demoCsv" class="disabled">검출 CSV</a>
+        <a id="demoJson" class="disabled">예측 JSON</a>
+        <a id="demoManifest" class="disabled">입력 목록</a>
+      </div>
+      <p id="timing">파이프라인 — ms · 모델 — ms</p>
+    </aside>
+  </section>
+
+  <section class="controls" aria-label="작업과 결과 탐색">
+    <div class="file"><span id="filename">입력 준비</span><span id="progressText"></span></div>
+    <progress id="progress" aria-label="분석 진행률" max="1" value="0"></progress>
+    <div class="buttons operator">
+      <button id="play" class="primary">분석 시작</button><button id="stop">중지</button>
+      <button id="previous">이전</button><button id="next">다음</button>
+      <button id="follow">최신 결과</button><button id="files">검토 목록</button>
+      <button id="fit">화면 맞춤</button>
+      <label><input id="boxes" type="checkbox" checked>박스</label>
+      <label><input id="labels" type="checkbox" checked>점수</label>
+      <label><input id="roiBoxes" type="checkbox" checked>확대 박스</label>
+      <div class="exports">
+        <button id="save">결과 이미지</button>
+        <a id="csvExport" class="disabled" aria-label="검출 CSV 내보내기">검출 CSV</a><a id="jsonExport" class="disabled">예측 JSON</a>
+        <a id="reviewExport" class="disabled">검토 CSV</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span id="message" role="status">입력을 확인하고 분석을 시작하세요.</span>
+    <span class="note">검출 결과는 현장 검토를 위한 참고 자료입니다.</span>
+  </footer>
+</main>
+
+<dialog id="fileDialog" aria-labelledby="filesTitle">
+  <div class="dialogHead"><h2 id="filesTitle">검토 목록</h2><button id="closeFiles">닫기</button></div>
+  <div class="search">
+    <input id="fileQuery" aria-label="파일명 또는 sample_id 검색" placeholder="파일명 또는 sample_id 검색">
+    <label>표시 <select id="fileScope">
+      <option value="all">전체 이미지</option><option value="visible">검출 있음 또는 대기 중</option>
+      <option value="zero">검출 0개</option><option value="pending">미검토</option>
+      <option value="recheck">재확인</option><option value="reviewed">검토 완료</option>
+    </select></label>
+    <span id="fileCount" aria-live="polite"></span>
+  </div>
+  <div class="fileTable">
+    <table><thead><tr><th scope="col">순서</th><th scope="col">파일명</th><th scope="col">검토 상태</th><th scope="col">검출 수</th></tr></thead><tbody id="fileRows"></tbody></table>
+  </div>
+  <div class="paging"><button id="filePrevious">이전 페이지</button><button id="fileNext">다음 페이지</button></div>
+</dialog>
+
+<dialog id="reviewDialog" aria-labelledby="reviewTitle">
+  <div class="dialogHead"><h2 id="reviewTitle">검토 기록</h2><button id="closeReview">닫기</button></div>
+  <p id="reviewFile"></p>
+  <form id="reviewForm">
+    <label>검토자 <input id="reviewOperator" maxlength="60" autocomplete="off" required></label>
+    <label>상태 <select id="reviewDecision"><option value="reviewed">검토 완료</option><option value="recheck">재확인</option><option value="pending">미검토</option></select></label>
+    <label>메모 <textarea id="reviewNote" maxlength="1000" rows="4" placeholder="재확인이 필요한 구간이나 추가 점검 사항을 입력하세요."></textarea></label>
+    <p id="reviewError" role="alert"></p>
+    <button id="submitReview" type="submit" class="primary">기록 저장</button>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+<script src="/scenario.js"></script>
+</body>
+</html>

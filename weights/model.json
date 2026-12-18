@@ -1,0 +1,834 @@
+{
+  "schema": 1,
+  "model": "YOLO12m M3",
+  "training_lambda": 0.1,
+  "nc": 4,
+  "names": {
+    "0": "가스",
+    "1": "우수",
+    "2": "오수",
+    "3": "상수"
+  },
+  "recipe": [
+    {
+      "module": "Conv",
+      "args": [
+        3,
+        64,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 0,
+      "from_index": -1
+    },
+    {
+      "module": "Conv",
+      "args": [
+        64,
+        128,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 1,
+      "from_index": -1
+    },
+    {
+      "module": "C3k2",
+      "args": [
+        128,
+        256,
+        1,
+        true,
+        0.25
+      ],
+      "repeats": 1,
+      "index": 2,
+      "from_index": -1
+    },
+    {
+      "module": "Conv",
+      "args": [
+        256,
+        256,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 3,
+      "from_index": -1
+    },
+    {
+      "module": "C3k2",
+      "args": [
+        256,
+        512,
+        1,
+        true,
+        0.25
+      ],
+      "repeats": 1,
+      "index": 4,
+      "from_index": -1
+    },
+    {
+      "module": "Conv",
+      "args": [
+        512,
+        512,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 5,
+      "from_index": -1
+    },
+    {
+      "module": "A2C2f",
+      "args": [
+        512,
+        512,
+        2,
+        true,
+        4
+      ],
+      "repeats": 1,
+      "index": 6,
+      "from_index": -1
+    },
+    {
+      "module": "Conv",
+      "args": [
+        512,
+        512,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 7,
+      "from_index": -1
+    },
+    {
+      "module": "A2C2f",
+      "args": [
+        512,
+        512,
+        2,
+        true,
+        1
+      ],
+      "repeats": 1,
+      "index": 8,
+      "from_index": -1
+    },
+    {
+      "module": "Upsample",
+      "args": [
+        null,
+        2,
+        "nearest"
+      ],
+      "repeats": 1,
+      "index": 9,
+      "from_index": -1
+    },
+    {
+      "module": "Concat",
+      "args": [
+        1
+      ],
+      "repeats": 1,
+      "index": 10,
+      "from_index": [
+        -1,
+        6
+      ]
+    },
+    {
+      "module": "A2C2f",
+      "args": [
+        1024,
+        512,
+        1,
+        false,
+        -1
+      ],
+      "repeats": 1,
+      "index": 11,
+      "from_index": -1
+    },
+    {
+      "module": "Upsample",
+      "args": [
+        null,
+        2,
+        "nearest"
+      ],
+      "repeats": 1,
+      "index": 12,
+      "from_index": -1
+    },
+    {
+      "module": "Concat",
+      "args": [
+        1
+      ],
+      "repeats": 1,
+      "index": 13,
+      "from_index": [
+        -1,
+        4
+      ]
+    },
+    {
+      "module": "A2C2f",
+      "args": [
+        1024,
+        256,
+        1,
+        false,
+        -1
+      ],
+      "repeats": 1,
+      "index": 14,
+      "from_index": -1
+    },
+    {
+      "module": "Conv",
+      "args": [
+        256,
+        256,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 15,
+      "from_index": -1
+    },
+    {
+      "module": "Concat",
+      "args": [
+        1
+      ],
+      "repeats": 1,
+      "index": 16,
+      "from_index": [
+        -1,
+        11
+      ]
+    },
+    {
+      "module": "A2C2f",
+      "args": [
+        768,
+        512,
+        1,
+        false,
+        -1
+      ],
+      "repeats": 1,
+      "index": 17,
+      "from_index": -1
+    },
+    {
+      "module": "Conv",
+      "args": [
+        512,
+        512,
+        3,
+        2
+      ],
+      "repeats": 1,
+      "index": 18,
+      "from_index": -1
+    },
+    {
+      "module": "Concat",
+      "args": [
+        1
+      ],
+      "repeats": 1,
+      "index": 19,
+      "from_index": [
+        -1,
+        8
+      ]
+    },
+    {
+      "module": "C3k2",
+      "args": [
+        1024,
+        512,
+        1,
+        true
+      ],
+      "repeats": 1,
+      "index": 20,
+      "from_index": -1
+    },
+    {
+      "module": "Detect",
+      "args": [
+        4,
+        [
+          256,
+          512,
+          512
+        ]
+      ],
+      "repeats": 1,
+      "index": 21,
+      "from_index": [
+        14,
+        17,
+        20
+      ]
+    }
+  ],
+  "save_indices": [
+    4,
+    6,
+    8,
+    11,
+    14,
+    17,
+    20
+  ],
+  "strides": [
+    8.0,
+    16.0,
+    32.0
+  ],
+  "head_legacy": false,
+  "head_end2end": false,
+  "head_xyxy": false,
+  "dcn": {
+    "enabled": true,
+    "modulated": true,
+    "groups": 1,
+    "deformable_groups": 1,
+    "residual_scale": 0.1
+  },
+  "original_checkpoint_sha256": "56526ba17623a431a790c21c185250496457348678fb6e0468b6e95aedf5337d",
+  "tensor_checkpoint_sha256": "43cfc41f17ca0f915236f7bd4ceffb3acf41d018559c1f42b05be0be1b457b29",
+  "state_entries": 781,
+  "module_attributes": {
+    "model.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.0.act": {
+      "inplace": true
+    },
+    "model.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.cv3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.m.1.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.2.m.0.m.1.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.cv3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.m.1.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.4.m.0.m.1.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.5.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.0.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.0.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.0.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.0.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.0.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.1.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.1.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.1.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.1.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.0.1.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.0.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.0.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.0.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.0.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.0.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.1.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.1.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.1.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.1.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.6.m.1.1.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.7.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.0.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.0.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.0.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.0.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.0.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.1.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.1.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.1.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.1.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.0.1.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.0.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.0.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.0.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.0.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.0.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.1.attn.qkv.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.1.attn.proj.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.1.attn.pe.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.1.mlp.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.8.m.1.1.mlp.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.cv3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.m.1.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.11.m.0.m.1.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.cv3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.m.1.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.14.m.0.m.1.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.15.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.cv3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.m.1.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.17.m.0.m.1.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.18.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.cv3.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.m.0.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.m.0.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.m.1.cv1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.20.m.0.m.1.cv2.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv2.0.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv2.0.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv2.1.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv2.1.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv2.2.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv2.2.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.0.0.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.0.0.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.0.1.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.0.1.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.1.0.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.1.0.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.1.1.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.1.1.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.2.0.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.2.0.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.2.1.0.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.cv3.2.1.1.bn": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.dcn_refinement.0.norm": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.dcn_refinement.0.activation": {
+      "inplace": false
+    },
+    "model.21.dcn_refinement.1.norm": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.dcn_refinement.1.activation": {
+      "inplace": false
+    },
+    "model.21.dcn_refinement.2.norm": {
+      "eps": 0.001,
+      "momentum": 0.03
+    },
+    "model.21.dcn_refinement.2.activation": {
+      "inplace": false
+    }
+  }
+}
