@@ -33,6 +33,7 @@ The training step computes the detection and triplet gradients separately at eac
 | [`configs/`](configs) | Manuscript-based preset, batch-hard preset, and example dataset YAML |
 | [`third_party/`](third_party) | Ultralytics framework fork used by the training pipeline |
 | [`weights/`](weights) | Tensor checkpoint and model metadata used for the recorded demonstration |
+| [`samples/`](samples) | 270 B-scans for trying inference |
 | [`demo/`](demo) | Live inference and CSV inspection recording |
 
 ### Dataset and evaluation protocol
@@ -45,7 +46,7 @@ The manuscript assigns each survey segment to a single split and keeps adjacent 
 | Validation | 270 | 0 | 270 |
 | Test | 270 | 0 | 270 |
 
-Prepare your local dataset using [`configs/data.example.yaml`](configs/data.example.yaml) and supply the resulting file with `--data`. The class order is gas (0), stormwater drainage (1), wastewater (2), and water supply (3). Use the validation split for checkpoint selection and the test split for final evaluation.
+Training and benchmark evaluation require a local dataset. Prepare its configuration using [`configs/data.example.yaml`](configs/data.example.yaml) and supply the resulting file with `--data`. The class order is gas (0), stormwater drainage (1), wastewater (2), and water supply (3). Use the validation split for checkpoint selection and the test split for final evaluation.
 
 ### Requirements and environment setup
 
@@ -86,11 +87,11 @@ The validation summary includes overall and per-class AP and pooled precision, r
 
 ### Run the browser GUI
 
-Use a folder containing your GPR B-scans in PNG, JPEG, BMP, or TIFF format. The runtime check verifies that the installed torchvision build supports DCNv2 and non-maximum suppression (NMS) on the selected device.
+Start with the included [sample B-scans](samples), or pass your own folder containing PNG, JPEG, BMP, or TIFF images. The runtime check verifies that the installed torchvision build supports DCNv2 and non-maximum suppression (NMS) on the selected device.
 
 ```bash
 python check_runtime.py --device 0
-python gui.py --web --folder "/absolute/path/to/bscan-images" --device 0
+python gui.py --web --folder samples --device 0
 ```
 
 Open the local URL printed in the terminal and start analysis in the browser. For CPU execution, install the same PyTorch and torchvision versions from the [CPU wheel index](https://download.pytorch.org/whl/cpu) and pass `--device cpu` to both commands.
