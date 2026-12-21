@@ -1,6 +1,6 @@
 # DePM-YOLO: Deformable Convolution and Region-Level Contrastive Learning for Object Detection in GPR Images
 
-DePM-YOLO locates candidate gas, stormwater drainage, wastewater, and water-supply utilities in ground-penetrating radar (GPR) B-scans. It was developed at [Network Science Lab @ CUK](https://nslab-cuk.github.io/) and runs in PyTorch.
+DePM-YOLO, which is an extension of [GPR-YOLOv12](https://github.com/NSLab-CUK/GPR-YOLOv12), locates candidate gas, stormwater drainage, wastewater, and water-supply utilities in ground-penetrating radar (GPR) B-scans. It was developed at [Network Science Lab @ CUK](https://nslab-cuk.github.io/) and runs in PyTorch.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;style=flat-square" alt="Python 3.12">
